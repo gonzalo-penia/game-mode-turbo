@@ -4,12 +4,12 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="GameModeTurbo v1.1"
+        Title="GameModeTurbo"
         Icon="pack://application:,,,/Assets/app.ico"
-        Height="700"
-        Width="1080"
-        MinHeight="620"
-        MinWidth="920"
+        Height="680"
+        Width="1040"
+        MinHeight="600"
+        MinWidth="900"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource CanvasBgBrush}"
         Foreground="{StaticResource TextPrimaryBrush}"
@@ -17,14 +17,14 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="228" />
+            <ColumnDefinition Width="216" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- ==================== SIDEBAR IZQUIERDA ==================== -->
         <Border Grid.Column="0"
                 Background="{StaticResource SidebarBgBrush}"
-                BorderBrush="#1E293B"
+                BorderBrush="{StaticResource BorderBrushSubtle}"
                 BorderThickness="0,0,1,0">
             <Grid>
                 <Grid.RowDefinitions>
@@ -33,54 +33,47 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Marca -->
-                <StackPanel Grid.Row="0" Margin="18,20,18,22">
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Width="38"
-                                Height="38"
-                                CornerRadius="9"
-                                Background="#171F2E"
-                                BorderBrush="#263348"
-                                BorderThickness="1"
-                                Margin="0,0,11,0">
-                            <Grid>
-                                <Path Data="M 19 4 L 31 9 L 30 21 C 29 27 24 31 19 34 C 14 31 9 27 8 21 L 7 9 Z"
-                                      Stroke="#06B6D4"
-                                      StrokeThickness="1.6"
-                                      Fill="#0D1924" />
-                                <Path Data="M 20.5 11 L 14.5 20 H 19 L 17.5 27 L 23.5 18 H 19 Z"
-                                      Fill="#E11D48" />
-                            </Grid>
-                        </Border>
-                        <StackPanel VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="GAMEMODE"
-                                           FontSize="13.5"
-                                           FontWeight="Bold"
-                                           Foreground="#F8FAFC" />
-                                <TextBlock Text="TURBO"
-                                           FontSize="13.5"
-                                           FontWeight="Bold"
-                                           Foreground="#22D3EE"
-                                           Margin="4,0,0,0" />
-                            </StackPanel>
-                            <TextBlock Text="v1.1 · ZERO-TOUCH"
-                                       FontSize="10"
+                <!-- Marca minimalista -->
+                <StackPanel Grid.Row="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="18,22,18,24">
+                    <Border Width="32"
+                            Height="32"
+                            CornerRadius="8"
+                            Background="#141024"
+                            BorderBrush="#2E244D"
+                            BorderThickness="1"
+                            Margin="0,0,10,0">
+                        <Path Data="M 10.5 2 L 4 10.5 H 9 L 7.5 16 L 14 7.5 H 9 Z"
+                              Fill="{StaticResource VioletBrightBrush}"
+                              Width="15"
+                              Height="17"
+                              Stretch="Uniform"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="GameMode"
+                                       FontSize="13.5"
                                        FontWeight="SemiBold"
-                                       Foreground="#64748B"
-                                       Margin="0,1,0,0" />
+                                       Foreground="{StaticResource TextPrimaryBrush}" />
+                            <TextBlock Text="Turbo"
+                                       FontSize="13.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource VioletBrightBrush}"
+                                       Margin="3,0,0,0" />
                         </StackPanel>
+                        <TextBlock Text="v1.1"
+                                   FontSize="10"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,1,0,0" />
                     </StackPanel>
                 </StackPanel>
 
-                <!-- Menú de navegación -->
+                <!-- Navegación -->
                 <StackPanel Grid.Row="1">
-                    <TextBlock Text="NAVEGACIÓN"
-                               FontSize="10"
-                               FontWeight="SemiBold"
-                               Foreground="#475569"
-                               Margin="22,0,0,8" />
-
                     <RadioButton x:Name="NavDashboardButton"
                                  GroupName="MainNav"
                                  Tag="Dashboard"
@@ -90,9 +83,10 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Path Data="M 2 2 H 7 V 7 H 2 Z M 9 2 H 14 V 7 H 9 Z M 2 9 H 7 V 14 H 2 Z M 9 9 H 14 V 14 H 9 Z"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                  StrokeThickness="1.4"
-                                  Width="16"
-                                  Height="16"
+                                  StrokeThickness="1.35"
+                                  StrokeLineJoin="Round"
+                                  Width="15"
+                                  Height="15"
                                   Margin="0,0,11,0"
                                   Stretch="Uniform" />
                             <TextBlock Text="Panel Principal" VerticalAlignment="Center" />
@@ -107,11 +101,11 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Path Data="M 4 4 H 12 V 12 H 4 Z M 6 1 V 4 M 10 1 V 4 M 6 12 V 15 M 10 12 V 15 M 1 6 H 4 M 1 10 H 4 M 12 6 H 15 M 12 10 H 15"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                  StrokeThickness="1.4"
+                                  StrokeThickness="1.35"
                                   StrokeStartLineCap="Round"
                                   StrokeEndLineCap="Round"
-                                  Width="16"
-                                  Height="16"
+                                  Width="15"
+                                  Height="15"
                                   Margin="0,0,11,0"
                                   Stretch="Uniform" />
                             <TextBlock Text="Procesos" VerticalAlignment="Center" />
@@ -126,10 +120,10 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Path Data="M 9 1 L 3 9 H 8 L 7 15 L 13 7 H 8 Z"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                  StrokeThickness="1.4"
+                                  StrokeThickness="1.35"
                                   StrokeLineJoin="Round"
-                                  Width="16"
-                                  Height="16"
+                                  Width="15"
+                                  Height="15"
                                   Margin="0,0,11,0"
                                   Stretch="Uniform" />
                             <TextBlock Text="Servicios y Energía" VerticalAlignment="Center" />
@@ -144,10 +138,10 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Path Data="M 2 3 H 14 M 2 7 H 14 M 2 11 H 10 M 2 15 H 7"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                  StrokeThickness="1.5"
+                                  StrokeThickness="1.4"
                                   StrokeStartLineCap="Round"
-                                  Width="16"
-                                  Height="16"
+                                  Width="15"
+                                  Height="15"
                                   Margin="0,0,11,0"
                                   Stretch="Uniform" />
                             <TextBlock Text="Registro" VerticalAlignment="Center" />
@@ -162,12 +156,12 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Path Data="M 8 1 L 14 3.5 V 8 C 14 11.5 11.3 14.2 8 15 C 4.7 14.2 2 11.5 2 8 V 3.5 Z M 5.5 8 L 7.2 9.7 L 10.8 6.1"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
-                                  StrokeThickness="1.4"
+                                  StrokeThickness="1.35"
                                   StrokeLineJoin="Round"
                                   StrokeStartLineCap="Round"
                                   StrokeEndLineCap="Round"
-                                  Width="16"
-                                  Height="16"
+                                  Width="15"
+                                  Height="15"
                                   Margin="0,0,11,0"
                                   Stretch="Uniform" />
                             <TextBlock Text="Seguridad" VerticalAlignment="Center" />
@@ -175,73 +169,61 @@
                     </RadioButton>
                 </StackPanel>
 
-                <!-- Footer: Estado y Permisos -->
-                <StackPanel Grid.Row="2" Margin="12,12,12,14">
-                    <Border Background="#0B1017"
-                            BorderBrush="#1E293B"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Padding="11,9"
-                            Margin="0,0,0,8">
+                <!-- Footer consolidado -->
+                <Border Grid.Row="2"
+                        BorderBrush="{StaticResource BorderBrushSubtle}"
+                        BorderThickness="0,1,0,0"
+                        Padding="16,14">
+                    <StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Ellipse x:Name="SidebarStatusDot"
-                                     Width="8"
-                                     Height="8"
-                                     Fill="#10B981"
+                                     Width="7"
+                                     Height="7"
+                                     Fill="{StaticResource StatusGreenBrush}"
                                      Margin="0,0,9,0" />
-                            <StackPanel>
-                                <TextBlock Text="ESTADO DEL SISTEMA"
-                                           FontSize="9"
-                                           FontWeight="SemiBold"
-                                           Foreground="#64748B" />
-                                <TextBlock x:Name="SidebarStatusText"
-                                           Text="Normal — Listo"
-                                           FontSize="12"
-                                           FontWeight="SemiBold"
-                                           Foreground="#E2E8F0" />
-                            </StackPanel>
+                            <TextBlock x:Name="SidebarStatusText"
+                                       Text="Normal — Listo"
+                                       FontSize="12"
+                                       FontWeight="Medium"
+                                       Foreground="#D4CFE3"
+                                       TextTrimming="CharacterEllipsis" />
                         </StackPanel>
-                    </Border>
 
-                    <Border Background="#0B1017"
-                            BorderBrush="#1E293B"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Padding="11,9">
-                        <StackPanel>
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Ellipse x:Name="PermissionBadgeDot"
-                                         Width="8"
-                                         Height="8"
-                                         Fill="#F59E0B"
-                                         Margin="0,0,9,0" />
-                                <TextBlock x:Name="PermissionBadgeText"
-                                           Text="Modo limitado"
-                                           FontSize="12"
-                                           FontWeight="SemiBold"
-                                           Foreground="#FDE68A" />
-                            </StackPanel>
-                            <Button x:Name="ElevateAdminButton"
-                                    Content="Reiniciar como Admin (UAC)"
-                                    Style="{StaticResource WarningButtonStyle}"
-                                    Click="ElevateAdminButton_Click"
-                                    Margin="0,8,0,0"
-                                    HorizontalAlignment="Stretch" />
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center"
+                                    Margin="0,8,0,0">
+                            <Ellipse x:Name="PermissionBadgeDot"
+                                     Width="7"
+                                     Height="7"
+                                     Fill="{StaticResource StatusAmberBrush}"
+                                     Margin="0,0,9,0" />
+                            <TextBlock x:Name="PermissionBadgeText"
+                                       Text="Modo limitado"
+                                       FontSize="11.5"
+                                       FontWeight="Medium"
+                                       Foreground="#FDE68A" />
                         </StackPanel>
-                    </Border>
-                </StackPanel>
+
+                        <Button x:Name="ElevateAdminButton"
+                                Content="Elevar a Admin (UAC)"
+                                Style="{StaticResource WarningButtonStyle}"
+                                Click="ElevateAdminButton_Click"
+                                Margin="0,10,0,0"
+                                HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </Border>
             </Grid>
         </Border>
 
         <!-- ==================== WORKSPACE PRINCIPAL ==================== -->
-        <Grid Grid.Column="1" Margin="24,18,24,20">
+        <Grid Grid.Column="1" Margin="28,22,28,22">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <!-- Encabezado contextual -->
-            <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,18">
+            <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,22">
                 <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
                     <TextBlock x:Name="PageTitleText"
                                Text="Panel Principal"
@@ -249,7 +231,7 @@
                                FontWeight="SemiBold"
                                Foreground="{StaticResource TextPrimaryBrush}" />
                     <TextBlock x:Name="PageSubtitleText"
-                               Text="Prepará tu PC antes de jugar con optimización segura y reversible"
+                               Text="Optimización minimalista, segura y reversible"
                                FontSize="12"
                                Foreground="{StaticResource TextSecondaryBrush}"
                                Margin="0,2,0,0" />
@@ -263,16 +245,16 @@
                             Margin="0,0,10,0" />
 
                     <Border x:Name="StatusBadgeBorder"
-                            Background="#063729"
-                            BorderBrush="#10B981"
+                            Background="#0B1D17"
+                            BorderBrush="#1E4639"
                             BorderThickness="1"
-                            CornerRadius="14"
-                            Padding="13,5"
+                            CornerRadius="12"
+                            Padding="11,4"
                             VerticalAlignment="Center">
                         <TextBlock x:Name="StatusBadgeText"
                                    Text="NORMAL"
-                                   FontSize="11"
-                                   FontWeight="Bold"
+                                   FontSize="10.5"
+                                   FontWeight="SemiBold"
                                    Foreground="#6EE7B7" />
                     </Border>
                 </StackPanel>
@@ -280,6 +262,9 @@
 
             <!-- 1. VIEW: PANEL PRINCIPAL -->
             <Grid x:Name="DashboardView" Grid.Row="1" Visibility="Visible">
+                <Grid.RenderTransform>
+                    <TranslateTransform Y="0" />
+                </Grid.RenderTransform>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
@@ -288,308 +273,297 @@
 
                 <!-- Hero Card: Perfil y Acciones -->
                 <Border Grid.Row="0"
-                        Background="{StaticResource CardBgBrush}"
+                        Background="{StaticResource HeroSurfaceBrush}"
                         BorderBrush="{StaticResource BorderBrushDark}"
                         BorderThickness="1"
-                        CornerRadius="10"
-                        Margin="0,0,0,14">
+                        CornerRadius="12"
+                        Padding="20,18">
                     <StackPanel>
-                        <Rectangle Height="2.5"
-                                   Fill="{StaticResource HeroAccentBarBrush}"
-                                   RadiusX="1"
-                                   RadiusY="1" />
+                        <TextBlock Text="PERFIL"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,0,0,10" />
 
-                        <StackPanel Margin="20,16,20,18">
-                            <TextBlock Text="PERFIL COMPETITIVO"
-                                       FontSize="10"
-                                       FontWeight="Bold"
-                                       Foreground="#64748B"
-                                       Margin="0,0,0,9" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-                            <Grid Margin="0,0,0,16">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="12" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="12" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
+                            <RadioButton x:Name="ProfileValorantTile"
+                                         Grid.Column="0"
+                                         GroupName="GameProfile"
+                                         Tag="Valorant"
+                                         Style="{StaticResource ProfileTileStyle}"
+                                         Checked="ProfileTile_Checked">
+                                <StackPanel>
+                                    <TextBlock Text="Valorant"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                    <TextBlock Text="Riot Client y Vanguard protegidos"
+                                               FontSize="11"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,3,0,0"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </RadioButton>
 
-                                <RadioButton x:Name="ProfileValorantTile"
-                                             Grid.Column="0"
-                                             GroupName="GameProfile"
-                                             Tag="Valorant"
-                                             Style="{StaticResource ProfileTileStyle}"
-                                             Checked="ProfileTile_Checked">
-                                    <StackPanel>
-                                        <TextBlock Text="Valorant"
-                                                   FontSize="14"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="#F8FAFC" />
-                                        <TextBlock Text="Riot Client y Vanguard protegidos"
-                                                   FontSize="11"
-                                                   Foreground="#94A3B8"
-                                                   Margin="0,3,0,0"
-                                                   TextTrimming="CharacterEllipsis" />
-                                    </StackPanel>
-                                </RadioButton>
+                            <RadioButton x:Name="ProfileCs2Tile"
+                                         Grid.Column="2"
+                                         GroupName="GameProfile"
+                                         Tag="CounterStrike2"
+                                         Style="{StaticResource ProfileTileStyle}"
+                                         Checked="ProfileTile_Checked">
+                                <StackPanel>
+                                    <TextBlock Text="Counter-Strike 2"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                    <TextBlock Text="Steam y cs2.exe protegidos"
+                                               FontSize="11"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,3,0,0"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </RadioButton>
 
-                                <RadioButton x:Name="ProfileCs2Tile"
-                                             Grid.Column="2"
-                                             GroupName="GameProfile"
-                                             Tag="CounterStrike2"
-                                             Style="{StaticResource ProfileTileStyle}"
-                                             Checked="ProfileTile_Checked">
-                                    <StackPanel>
-                                        <TextBlock Text="Counter-Strike 2"
-                                                   FontSize="14"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="#F8FAFC" />
-                                        <TextBlock Text="Steam y cs2.exe protegidos"
-                                                   FontSize="11"
-                                                   Foreground="#94A3B8"
-                                                   Margin="0,3,0,0"
-                                                   TextTrimming="CharacterEllipsis" />
-                                    </StackPanel>
-                                </RadioButton>
+                            <RadioButton x:Name="ProfileCustomTile"
+                                         Grid.Column="4"
+                                         GroupName="GameProfile"
+                                         Tag="Custom"
+                                         Style="{StaticResource ProfileTileStyle}"
+                                         Checked="ProfileTile_Checked">
+                                <StackPanel>
+                                    <TextBlock Text="Personalizado"
+                                               FontSize="13.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                    <TextBlock Text="Guardrails inmutables activos"
+                                               FontSize="11"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Margin="0,3,0,0"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </RadioButton>
+                        </Grid>
 
-                                <RadioButton x:Name="ProfileCustomTile"
-                                             Grid.Column="4"
-                                             GroupName="GameProfile"
-                                             Tag="Custom"
-                                             Style="{StaticResource ProfileTileStyle}"
-                                             Checked="ProfileTile_Checked">
-                                    <StackPanel>
-                                        <TextBlock Text="Personalizado"
-                                                   FontSize="14"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="#F8FAFC" />
-                                        <TextBlock Text="Guardrails inmutables activos"
-                                                   FontSize="11"
-                                                   Foreground="#94A3B8"
-                                                   Margin="0,3,0,0"
-                                                   TextTrimming="CharacterEllipsis" />
-                                    </StackPanel>
-                                </RadioButton>
-                            </Grid>
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
+                            <Button x:Name="ActivateButton"
+                                    Grid.Column="0"
+                                    Content="Activar Modo Turbo"
+                                    Style="{StaticResource TurboPrimaryButtonStyle}"
+                                    Click="ActivateButton_Click"
+                                    Height="38"
+                                    MinWidth="180"
+                                    Margin="0,0,10,0" />
 
-                                <Button x:Name="ActivateButton"
-                                        Grid.Column="0"
-                                        Content="ACTIVAR MODO TURBO"
-                                        Style="{StaticResource TurboPrimaryButtonStyle}"
-                                        Click="ActivateButton_Click"
-                                        Height="40"
-                                        MinWidth="195"
-                                        Margin="0,0,10,0" />
+                            <Button x:Name="DryRunButton"
+                                    Grid.Column="1"
+                                    Content="Simular"
+                                    Style="{StaticResource VioletOutlineButtonStyle}"
+                                    Click="DryRunButton_Click"
+                                    Height="38"
+                                    Margin="0,0,10,0" />
 
-                                <Button x:Name="DryRunButton"
-                                        Grid.Column="1"
-                                        Content="Simular (Dry-Run)"
-                                        Style="{StaticResource CyanOutlineButtonStyle}"
-                                        Click="DryRunButton_Click"
-                                        Height="40"
-                                        Margin="0,0,10,0" />
+                            <Button x:Name="RestoreButton"
+                                    Grid.Column="2"
+                                    Content="Restaurar"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Click="RestoreButton_Click"
+                                    Height="38" />
 
-                                <Button x:Name="RestoreButton"
-                                        Grid.Column="2"
-                                        Content="Restaurar Estado"
-                                        Style="{StaticResource SecondaryButtonStyle}"
-                                        Click="RestoreButton_Click"
-                                        Height="40" />
-
-                                <TextBlock Grid.Column="3"
-                                           Text="Sin tocar anti-cheats ni Registro"
-                                           FontSize="11.5"
-                                           Foreground="#64748B"
-                                           VerticalAlignment="Center"
-                                           HorizontalAlignment="Right"
-                                           Margin="12,0,0,0" />
-                            </Grid>
-                        </StackPanel>
+                            <TextBlock Grid.Column="3"
+                                       Text="Zero-Touch Anti-Cheat"
+                                       FontSize="11"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Margin="12,0,0,0" />
+                        </Grid>
                     </StackPanel>
                 </Border>
 
-                <!-- 4 KPI Metric Cards -->
-                <Grid Grid.Row="1" Margin="0,0,0,14">
+                <!-- 4 Minimalist KPI Metric Cards -->
+                <Grid Grid.Row="1" Margin="0,14,0,14">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1.2*" />
-                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="10" />
                         <ColumnDefinition Width="1.1*" />
-                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="10" />
                         <ColumnDefinition Width="0.9*" />
-                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="10" />
                         <ColumnDefinition Width="0.95*" />
                     </Grid.ColumnDefinitions>
 
                     <!-- RAM -->
                     <Border Grid.Column="0"
                             Background="{StaticResource CardBgBrush}"
-                            BorderBrush="{StaticResource BorderBrushDark}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
                             BorderThickness="1"
-                            CornerRadius="9">
-                        <Grid>
-                            <Rectangle Width="3" Fill="#06B6D4" HorizontalAlignment="Left" Margin="0,12" RadiusX="1.5" RadiusY="1.5" />
-                            <StackPanel Margin="16,13,14,13">
-                                <DockPanel>
-                                    <TextBlock Text="RAM DISPONIBLE"
-                                               FontSize="10"
-                                               FontWeight="Bold"
-                                               Foreground="#64748B" />
-                                    <TextBlock x:Name="RamDeltaText"
-                                               DockPanel.Dock="Right"
-                                               HorizontalAlignment="Right"
-                                               FontSize="11"
-                                               FontWeight="Bold"
-                                               Foreground="#10B981"
-                                               Text="" />
-                                </DockPanel>
-                                <TextBlock x:Name="RamMetricText"
-                                           Text="-- / -- GB"
-                                           FontSize="19"
+                            CornerRadius="10"
+                            Padding="16,14">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock Text="RAM DISPONIBLE"
+                                           FontSize="10"
                                            FontWeight="SemiBold"
-                                           Foreground="#F8FAFC"
-                                           Margin="0,5,0,7" />
-                                <ProgressBar x:Name="RamUsageBar"
-                                             Style="{StaticResource TacticalProgressBarStyle}"
-                                             Minimum="0"
-                                             Maximum="100"
-                                             Value="0" />
-                            </StackPanel>
-                        </Grid>
+                                           Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="RamDeltaText"
+                                           DockPanel.Dock="Right"
+                                           HorizontalAlignment="Right"
+                                           FontSize="11"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource StatusGreenBrush}"
+                                           Text="" />
+                            </DockPanel>
+                            <TextBlock x:Name="RamMetricText"
+                                       Text="-- / -- GB"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,6,0,8" />
+                            <ProgressBar x:Name="RamUsageBar"
+                                         Style="{StaticResource MinimalProgressBarStyle}"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Value="0" />
+                        </StackPanel>
                     </Border>
 
                     <!-- Plan de Energía -->
                     <Border Grid.Column="2"
                             Background="{StaticResource CardBgBrush}"
-                            BorderBrush="{StaticResource BorderBrushDark}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
                             BorderThickness="1"
-                            CornerRadius="9">
-                        <Grid>
-                            <Rectangle Width="3" Fill="#E11D48" HorizontalAlignment="Left" Margin="0,12" RadiusX="1.5" RadiusY="1.5" />
-                            <StackPanel Margin="16,13,14,13">
-                                <TextBlock Text="PLAN DE ENERGÍA"
-                                           FontSize="10"
-                                           FontWeight="Bold"
-                                           Foreground="#64748B" />
-                                <TextBlock x:Name="PowerPlanMetricText"
-                                           Text="--"
-                                           FontSize="15.5"
-                                           FontWeight="SemiBold"
-                                           Foreground="#F8FAFC"
-                                           TextTrimming="CharacterEllipsis"
-                                           Margin="0,6,0,4" />
-                                <TextBlock x:Name="PowerPlanTargetHintText"
-                                           Text="Destino: --"
-                                           FontSize="11"
-                                           Foreground="#94A3B8"
-                                           TextTrimming="CharacterEllipsis" />
-                            </StackPanel>
-                        </Grid>
+                            CornerRadius="10"
+                            Padding="16,14">
+                        <StackPanel>
+                            <TextBlock Text="ENERGÍA"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextMutedBrush}" />
+                            <TextBlock x:Name="PowerPlanMetricText"
+                                       Text="--"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="0,7,0,4" />
+                            <TextBlock x:Name="PowerPlanTargetHintText"
+                                       Text="Destino: --"
+                                       FontSize="11"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
                     </Border>
 
-                    <!-- Procesos Objetivo -->
+                    <!-- Procesos -->
                     <Border Grid.Column="4"
                             Background="{StaticResource CardBgBrush}"
-                            BorderBrush="{StaticResource BorderBrushDark}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
                             BorderThickness="1"
-                            CornerRadius="9">
-                        <Grid>
-                            <Rectangle Width="3" Fill="#38BDF8" HorizontalAlignment="Left" Margin="0,12" RadiusX="1.5" RadiusY="1.5" />
-                            <StackPanel Margin="16,13,14,13">
-                                <TextBlock Text="PROCESOS OBJETIVO"
-                                           FontSize="10"
-                                           FontWeight="Bold"
-                                           Foreground="#64748B" />
-                                <TextBlock x:Name="ProcessMetricText"
-                                           Text="0 activos"
-                                           FontSize="17"
-                                           FontWeight="SemiBold"
-                                           Foreground="#F8FAFC"
-                                           Margin="0,6,0,4" />
-                                <TextBlock Text="Zero-Touch activo"
-                                           FontSize="11"
-                                           Foreground="#94A3B8" />
-                            </StackPanel>
-                        </Grid>
+                            CornerRadius="10"
+                            Padding="16,14">
+                        <StackPanel>
+                            <TextBlock Text="PROCESOS"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextMutedBrush}" />
+                            <TextBlock x:Name="ProcessMetricText"
+                                       Text="0 activos"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,6,0,4" />
+                            <TextBlock Text="En ejecución"
+                                       FontSize="11"
+                                       Foreground="{StaticResource TextSecondaryBrush}" />
+                        </StackPanel>
                     </Border>
 
-                    <!-- Servicios Allowlist -->
+                    <!-- Servicios -->
                     <Border Grid.Column="6"
                             Background="{StaticResource CardBgBrush}"
-                            BorderBrush="{StaticResource BorderBrushDark}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
                             BorderThickness="1"
-                            CornerRadius="9">
-                        <Grid>
-                            <Rectangle Width="3" Fill="#10B981" HorizontalAlignment="Left" Margin="0,12" RadiusX="1.5" RadiusY="1.5" />
-                            <StackPanel Margin="16,13,14,13">
-                                <TextBlock x:Name="ServicesMetricTitleText"
-                                           Text="SERVICIOS ALLOWLIST"
-                                           FontSize="10"
-                                           FontWeight="Bold"
-                                           Foreground="#64748B" />
-                                <TextBlock x:Name="ServicesMetricText"
-                                           Text="0 en ejecución"
-                                           FontSize="17"
-                                           FontWeight="SemiBold"
-                                           Foreground="#F8FAFC"
-                                           Margin="0,6,0,4" />
-                                <TextBlock Text="Reversibles vía state.json"
-                                           FontSize="11"
-                                           Foreground="#94A3B8" />
-                            </StackPanel>
-                        </Grid>
+                            CornerRadius="10"
+                            Padding="16,14">
+                        <StackPanel>
+                            <TextBlock x:Name="ServicesMetricTitleText"
+                                       Text="SERVICIOS"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextMutedBrush}" />
+                            <TextBlock x:Name="ServicesMetricText"
+                                       Text="0 en ejecución"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,6,0,4" />
+                            <TextBlock Text="Allowlist reversible"
+                                       FontSize="11"
+                                       Foreground="{StaticResource TextSecondaryBrush}" />
+                        </StackPanel>
                     </Border>
                 </Grid>
 
-                <!-- Preview de Registro -->
+                <!-- Actividad reciente -->
                 <Border Grid.Row="2"
                         Background="{StaticResource CardBgBrush}"
-                        BorderBrush="{StaticResource BorderBrushDark}"
+                        BorderBrush="{StaticResource BorderBrushSubtle}"
                         BorderThickness="1"
-                        CornerRadius="10"
-                        Padding="16,13">
+                        CornerRadius="12"
+                        Padding="16,14">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
-                        <DockPanel Grid.Row="0" Margin="0,0,0,8">
-                            <TextBlock Text="Última actividad"
+                        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                            <TextBlock Text="Actividad reciente"
                                        FontSize="13"
                                        FontWeight="SemiBold"
-                                       Foreground="#E2E8F0"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
                                        VerticalAlignment="Center" />
                             <Button x:Name="GoToLogsButton"
                                     DockPanel.Dock="Right"
                                     HorizontalAlignment="Right"
-                                    Content="Ver registro completo →"
+                                    Content="Ver todo →"
                                     Style="{StaticResource SubtleButtonStyle}"
                                     Click="GoToLogsButton_Click"
                                     Padding="10,4" />
                         </DockPanel>
 
-                        <TextBox x:Name="DashboardLogTextBox"
-                                 Grid.Row="1"
-                                 IsReadOnly="True"
-                                 TextWrapping="Wrap"
-                                 VerticalScrollBarVisibility="Auto"
-                                 HorizontalScrollBarVisibility="Disabled"
-                                 Background="#0B1017"
-                                 Foreground="#CBD5E1"
-                                 BorderBrush="#1E293B"
-                                 BorderThickness="1"
-                                 Padding="12"
-                                 FontFamily="Cascadia Mono, Consolas, Courier New"
-                                 FontSize="12" />
+                        <Border Grid.Row="1"
+                                Background="{StaticResource InputBgBrush}"
+                                BorderBrush="{StaticResource BorderBrushSubtle}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <TextBox x:Name="DashboardLogTextBox"
+                                     IsReadOnly="True"
+                                     TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto"
+                                     HorizontalScrollBarVisibility="Disabled"
+                                     Background="Transparent"
+                                     Foreground="#B8B2CC"
+                                     BorderThickness="0"
+                                     Padding="12"
+                                     FontFamily="Cascadia Mono, Consolas, Courier New"
+                                     FontSize="11.5" />
+                        </Border>
                     </Grid>
                 </Border>
             </Grid>
@@ -599,10 +573,13 @@
                     Grid.Row="1"
                     Visibility="Collapsed"
                     Background="{StaticResource CardBgBrush}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    BorderBrush="{StaticResource BorderBrushSubtle}"
                     BorderThickness="1"
-                    CornerRadius="10"
-                    Padding="18">
+                    CornerRadius="12"
+                    Padding="20">
+                <Border.RenderTransform>
+                    <TranslateTransform Y="0" />
+                </Border.RenderTransform>
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -611,16 +588,16 @@
 
                     <!-- Opciones -->
                     <Border Grid.Row="0"
-                            Background="#0B1017"
-                            BorderBrush="#1E293B"
+                            Background="{StaticResource InputBgBrush}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
                             BorderThickness="1"
-                            CornerRadius="8"
-                            Padding="14,11"
-                            Margin="0,0,0,14">
+                            CornerRadius="9"
+                            Padding="14,10"
+                            Margin="0,0,0,16">
                         <DockPanel LastChildFill="False">
                             <CheckBox x:Name="EnableProcessClosingCheckBox"
-                                      Content="Habilitar cierre de procesos de usuario"
-                                      Style="{StaticResource TacticalCheckBoxStyle}"
+                                      Content="Habilitar cierre de procesos"
+                                      Style="{StaticResource MinimalToggleSwitchStyle}"
                                       Checked="ProcessOptionChanged"
                                       Unchecked="ProcessOptionChanged"
                                       Margin="0,0,24,0" />
@@ -628,20 +605,20 @@
                             <CheckBox x:Name="ForceKillCheckBox"
                                       Content="Forzar cierre (Kill) tras timeout"
                                       ToolTip="Intenta cierre ordenado primero. Si sigue abierto tras el timeout, fuerza su finalización."
-                                      Style="{StaticResource TacticalCheckBoxStyle}"
+                                      Style="{StaticResource MinimalToggleSwitchStyle}"
                                       Checked="ProcessOptionChanged"
                                       Unchecked="ProcessOptionChanged"
                                       Margin="0,0,24,0" />
 
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="Timeout cierre ordenado (ms):"
+                                <TextBlock Text="Timeout (ms):"
                                            Foreground="{StaticResource TextSecondaryBrush}"
                                            FontSize="12"
                                            VerticalAlignment="Center"
                                            Margin="0,0,8,0" />
                                 <TextBox x:Name="TimeoutTextBox"
                                          Style="{StaticResource DarkTextBoxStyle}"
-                                         Width="82"
+                                         Width="76"
                                          Text="3000"
                                          LostFocus="TimeoutTextBox_LostFocus" />
                             </StackPanel>
@@ -651,7 +628,7 @@
                     <!-- Categorías y procesos -->
                     <Grid Grid.Row="1">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="290" />
+                            <ColumnDefinition Width="275" />
                             <ColumnDefinition Width="16" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
@@ -663,10 +640,10 @@
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0"
                                        Text="CATEGORÍAS"
-                                       FontSize="10.5"
-                                       FontWeight="Bold"
-                                       Foreground="#64748B"
-                                       Margin="2,0,0,7" />
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       Margin="2,0,0,8" />
                             <ListBox x:Name="CategoriesListBox"
                                      Grid.Row="1"
                                      Style="{StaticResource DarkListBoxStyle}"
@@ -676,21 +653,21 @@
                                     <DataTemplate>
                                         <DockPanel LastChildFill="True">
                                             <Border DockPanel.Dock="Right"
-                                                    Background="#0D2230"
-                                                    BorderBrush="#164E63"
+                                                    Background="{StaticResource VioletTintBrush}"
+                                                    BorderBrush="#2E234D"
                                                     BorderThickness="1"
                                                     CornerRadius="10"
                                                     Padding="8,2"
                                                     VerticalAlignment="Center"
                                                     Margin="8,0,0,0">
                                                 <TextBlock Text="{Binding RunningSummary}"
-                                                           FontSize="11"
+                                                           FontSize="10.5"
                                                            FontWeight="SemiBold"
-                                                           Foreground="#67E8F9" />
+                                                           Foreground="{StaticResource VioletSoftTextBrush}" />
                                             </Border>
                                             <CheckBox IsChecked="{Binding IsEnabled, Mode=TwoWay}"
                                                       Content="{Binding Name}"
-                                                      Style="{StaticResource TacticalCheckBoxStyle}" />
+                                                      Style="{StaticResource MinimalCheckBoxStyle}" />
                                         </DockPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -705,19 +682,19 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
 
-                            <DockPanel Grid.Row="0" Margin="0,0,0,7">
+                            <DockPanel Grid.Row="0" Margin="0,0,0,8">
                                 <TextBlock x:Name="SelectedCategoryTitleText"
                                            Text="Procesos en la categoría"
-                                           FontSize="10.5"
-                                           FontWeight="Bold"
-                                           Foreground="#64748B"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextMutedBrush}"
                                            VerticalAlignment="Center" />
                                 <Button x:Name="RemoveProcessButton"
                                         DockPanel.Dock="Right"
                                         Content="Quitar seleccionado"
                                         Style="{StaticResource SubtleButtonStyle}"
                                         Click="RemoveProcessButton_Click"
-                                        Padding="10,3" />
+                                        Padding="10,4" />
                             </DockPanel>
 
                             <ListBox x:Name="CategoryProcessesListBox"
@@ -739,12 +716,16 @@
                                          Margin="0,0,10,0"
                                          Height="36"
                                          KeyDown="AddProcessTextBox_KeyDown"
-                                         ToolTip="Ej: discord, obs64, slack (sin necesidad de .exe)" />
+                                         ToolTip="Ej: discord, obs64, slack (sin necesidad de .exe)">
+                                    <TextBox.RenderTransform>
+                                        <TranslateTransform x:Name="AddProcessShakeTransform" X="0" />
+                                    </TextBox.RenderTransform>
+                                </TextBox>
 
                                 <Button x:Name="AddProcessButton"
                                         Grid.Column="1"
                                         Content="Agregar proceso"
-                                        Style="{StaticResource CyanOutlineButtonStyle}"
+                                        Style="{StaticResource VioletOutlineButtonStyle}"
                                         Click="AddProcessButton_Click"
                                         Height="36" />
                             </Grid>
@@ -753,7 +734,7 @@
                                        Grid.Row="3"
                                        Text=""
                                        FontSize="12"
-                                       Foreground="#FB7185"
+                                       Foreground="{StaticResource StatusRoseBrush}"
                                        Margin="2,7,0,0"
                                        TextWrapping="Wrap" />
                         </Grid>
@@ -766,36 +747,39 @@
                           Grid.Row="1"
                           Visibility="Collapsed"
                           VerticalScrollBarVisibility="Auto">
+                <ScrollViewer.RenderTransform>
+                    <TranslateTransform Y="0" />
+                </ScrollViewer.RenderTransform>
                 <StackPanel>
                     <Border x:Name="AdminWarningBanner"
-                            Background="#2A1705"
-                            BorderBrush="#B45309"
+                            Background="#1A150B"
+                            BorderBrush="#4A3A14"
                             BorderThickness="1"
-                            CornerRadius="8"
+                            CornerRadius="9"
                             Padding="14,10"
                             Margin="0,0,0,14"
                             Visibility="Collapsed">
-                        <TextBlock Text="Ejecutándose sin permisos de Administrador. Los servicios de Windows no se pausarán ni reanudarán hasta que reinicies la app elevada desde la barra lateral (UAC)."
-                                   Foreground="#FDE68A"
+                        <TextBlock Text="Ejecutándose sin permisos de Administrador. Los servicios de Windows no se pausarán ni reanudarán hasta que eleves la app desde la barra lateral (UAC)."
+                                   Foreground="#FCD34D"
                                    FontSize="12"
                                    TextWrapping="Wrap" />
                     </Border>
 
                     <!-- Servicios -->
                     <Border Background="{StaticResource CardBgBrush}"
-                            BorderBrush="{StaticResource BorderBrushDark}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
                             BorderThickness="1"
-                            CornerRadius="10"
-                            Padding="18"
+                            CornerRadius="12"
+                            Padding="20"
                             Margin="0,0,0,14">
                         <StackPanel>
-                            <DockPanel Margin="0,0,0,12">
+                            <DockPanel Margin="0,0,0,14">
                                 <StackPanel>
                                     <TextBlock Text="Servicios de Windows (Allowlist estricta)"
                                                FontSize="14"
                                                FontWeight="SemiBold"
                                                Foreground="{StaticResource TextPrimaryBrush}" />
-                                    <TextBlock Text="Solo se pausan temporalmente si están en ejecución y se restauran al terminar"
+                                    <TextBlock Text="Pausa temporal y reversible solo para servicios en ejecución"
                                                FontSize="12"
                                                Foreground="{StaticResource TextSecondaryBrush}"
                                                Margin="0,2,0,0" />
@@ -805,7 +789,7 @@
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Content="Habilitar pausa temporal"
-                                          Style="{StaticResource TacticalCheckBoxStyle}"
+                                          Style="{StaticResource MinimalToggleSwitchStyle}"
                                           Checked="ServiceOrPowerOptionChanged"
                                           Unchecked="ServiceOrPowerOptionChanged" />
                             </DockPanel>
@@ -813,15 +797,15 @@
                             <ItemsControl x:Name="ServicesItemsControl">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Background="#0B1017"
-                                                BorderBrush="#1E293B"
+                                        <Border Background="{StaticResource InputBgBrush}"
+                                                BorderBrush="{StaticResource BorderBrushSubtle}"
                                                 BorderThickness="1"
-                                                CornerRadius="8"
-                                                Padding="13,10"
+                                                CornerRadius="9"
+                                                Padding="14,11"
                                                 Margin="0,0,0,7">
                                             <DockPanel>
                                                 <Border DockPanel.Dock="Right"
-                                                        Background="#131A24"
+                                                        Background="#13111D"
                                                         BorderBrush="{Binding StateColorHex}"
                                                         BorderThickness="1"
                                                         CornerRadius="10"
@@ -834,23 +818,23 @@
                                                 </Border>
 
                                                 <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}"
-                                                          Style="{StaticResource TacticalCheckBoxStyle}"
+                                                          Style="{StaticResource MinimalCheckBoxStyle}"
                                                           VerticalAlignment="Center">
                                                     <StackPanel Margin="2,0,12,0">
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBlock Text="{Binding DisplayName}"
                                                                        FontWeight="SemiBold"
                                                                        FontSize="13"
-                                                                       Foreground="#F8FAFC" />
+                                                                       Foreground="{StaticResource TextPrimaryBrush}" />
                                                             <TextBlock Text="{Binding ServiceName, StringFormat='  ({0})'}"
-                                                                       FontSize="12"
+                                                                       FontSize="11.5"
                                                                        FontFamily="Cascadia Mono, Consolas, Courier New"
-                                                                       Foreground="#64748B"
+                                                                       Foreground="{StaticResource TextMutedBrush}"
                                                                        VerticalAlignment="Center" />
                                                         </StackPanel>
                                                         <TextBlock Text="{Binding Description}"
-                                                                   FontSize="12"
-                                                                   Foreground="#94A3B8"
+                                                                   FontSize="11.5"
+                                                                   Foreground="{StaticResource TextSecondaryBrush}"
                                                                    Margin="0,1,0,0" />
                                                     </StackPanel>
                                                 </CheckBox>
@@ -864,18 +848,18 @@
 
                     <!-- Plan de Energía -->
                     <Border Background="{StaticResource CardBgBrush}"
-                            BorderBrush="{StaticResource BorderBrushDark}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
                             BorderThickness="1"
-                            CornerRadius="10"
-                            Padding="18">
+                            CornerRadius="12"
+                            Padding="20">
                         <StackPanel>
-                            <DockPanel Margin="0,0,0,12">
+                            <DockPanel Margin="0,0,0,14">
                                 <StackPanel>
                                     <TextBlock Text="Plan de Energía (powercfg)"
                                                FontSize="14"
                                                FontWeight="SemiBold"
                                                Foreground="{StaticResource TextPrimaryBrush}" />
-                                    <TextBlock Text="El GUID original se guarda en state.json y se restaura al salir del Modo Turbo"
+                                    <TextBlock Text="El GUID original se guarda en state.json y se restaura al salir"
                                                FontSize="12"
                                                Foreground="{StaticResource TextSecondaryBrush}"
                                                Margin="0,2,0,0" />
@@ -885,27 +869,27 @@
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Content="Cambiar plan automáticamente"
-                                          Style="{StaticResource TacticalCheckBoxStyle}"
+                                          Style="{StaticResource MinimalToggleSwitchStyle}"
                                           Checked="ServiceOrPowerOptionChanged"
                                           Unchecked="ServiceOrPowerOptionChanged" />
                             </DockPanel>
 
-                            <Border Background="#0B1017"
-                                    BorderBrush="#1E293B"
+                            <Border Background="{StaticResource InputBgBrush}"
+                                    BorderBrush="{StaticResource BorderBrushSubtle}"
                                     BorderThickness="1"
-                                    CornerRadius="8"
+                                    CornerRadius="9"
                                     Padding="14,12">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="320" />
+                                        <ColumnDefinition Width="310" />
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
                                     <TextBlock Grid.Column="0"
                                                Text="Plan destino:"
-                                               Foreground="#CBD5E1"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
                                                FontSize="13"
                                                VerticalAlignment="Center"
                                                Margin="0,0,12,0" />
@@ -936,21 +920,24 @@
                     Grid.Row="1"
                     Visibility="Collapsed"
                     Background="{StaticResource CardBgBrush}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    BorderBrush="{StaticResource BorderBrushSubtle}"
                     BorderThickness="1"
-                    CornerRadius="10"
-                    Padding="18">
+                    CornerRadius="12"
+                    Padding="20">
+                <Border.RenderTransform>
+                    <TranslateTransform Y="0" />
+                </Border.RenderTransform>
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
                         <TextBlock Text="Historial detallado de la sesión"
                                    FontSize="13"
                                    FontWeight="SemiBold"
-                                   Foreground="#E2E8F0"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
                                    VerticalAlignment="Center" />
 
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -971,19 +958,23 @@
                         </StackPanel>
                     </DockPanel>
 
-                    <TextBox x:Name="LogTextBox"
-                             Grid.Row="1"
-                             IsReadOnly="True"
-                             TextWrapping="Wrap"
-                             VerticalScrollBarVisibility="Auto"
-                             HorizontalScrollBarVisibility="Disabled"
-                             Background="#0B1017"
-                             Foreground="#CBD5E1"
-                             BorderBrush="#1E293B"
-                             BorderThickness="1"
-                             Padding="14"
-                             FontFamily="Cascadia Mono, Consolas, Courier New"
-                             FontSize="12" />
+                    <Border Grid.Row="1"
+                            Background="{StaticResource InputBgBrush}"
+                            BorderBrush="{StaticResource BorderBrushSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="9">
+                        <TextBox x:Name="LogTextBox"
+                                 IsReadOnly="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 HorizontalScrollBarVisibility="Disabled"
+                                 Background="Transparent"
+                                 Foreground="#B8B2CC"
+                                 BorderThickness="0"
+                                 Padding="14"
+                                 FontFamily="Cascadia Mono, Consolas, Courier New"
+                                 FontSize="12" />
+                    </Border>
                 </Grid>
             </Border>
 
@@ -992,10 +983,13 @@
                     Grid.Row="1"
                     Visibility="Collapsed"
                     Background="{StaticResource CardBgBrush}"
-                    BorderBrush="{StaticResource BorderBrushDark}"
+                    BorderBrush="{StaticResource BorderBrushSubtle}"
                     BorderThickness="1"
-                    CornerRadius="10"
-                    Padding="18">
+                    CornerRadius="12"
+                    Padding="20">
+                <Border.RenderTransform>
+                    <TranslateTransform Y="0" />
+                </Border.RenderTransform>
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -1003,14 +997,14 @@
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="0"
-                            Background="#0D1924"
-                            BorderBrush="#164E63"
+                            Background="#141024"
+                            BorderBrush="#2E234D"
                             BorderThickness="1"
-                            CornerRadius="8"
+                            CornerRadius="9"
                             Padding="14,10"
                             Margin="0,0,0,14">
-                        <TextBlock Text="Estas listas están compiladas en el motor Core (ProtectedGuardrails) y no pueden modificarse desde config.json. Garantizan Zero-Touch Anti-Cheat y la estabilidad de Windows."
-                                   Foreground="#A5F3FC"
+                        <TextBlock Text="Listas inmutables compiladas en el motor Core (ProtectedGuardrails). No pueden modificarse desde config.json y garantizan Zero-Touch Anti-Cheat y la estabilidad de Windows."
+                                   Foreground="{StaticResource VioletSoftTextBrush}"
                                    FontSize="12"
                                    TextWrapping="Wrap" />
                     </Border>
@@ -1025,10 +1019,10 @@
                         </Grid.ColumnDefinitions>
 
                         <Border Grid.Column="0"
-                                Background="#0B1017"
-                                BorderBrush="#1E293B"
+                                Background="{StaticResource InputBgBrush}"
+                                BorderBrush="{StaticResource BorderBrushSubtle}"
                                 BorderThickness="1"
-                                CornerRadius="8"
+                                CornerRadius="9"
                                 Padding="12">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -1039,23 +1033,24 @@
                                            Text="Procesos protegidos"
                                            FontSize="12"
                                            FontWeight="SemiBold"
-                                           Foreground="#FB7185"
-                                           Margin="0,0,0,8" />
+                                           Foreground="{StaticResource StatusRoseBrush}"
+                                           Margin="4,0,0,8" />
                                 <ListBox x:Name="ProtectedProcessesListBox"
                                          Grid.Row="1"
                                          Background="Transparent"
                                          BorderThickness="0"
-                                         Foreground="#CBD5E1"
+                                         ItemContainerStyle="{StaticResource ReadOnlyListBoxItemStyle}"
+                                         Foreground="#C4BED9"
                                          FontFamily="Cascadia Mono, Consolas, Courier New"
                                          FontSize="12" />
                             </Grid>
                         </Border>
 
                         <Border Grid.Column="2"
-                                Background="#0B1017"
-                                BorderBrush="#1E293B"
+                                Background="{StaticResource InputBgBrush}"
+                                BorderBrush="{StaticResource BorderBrushSubtle}"
                                 BorderThickness="1"
-                                CornerRadius="8"
+                                CornerRadius="9"
                                 Padding="12">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -1066,23 +1061,24 @@
                                            Text="Servicios protegidos"
                                            FontSize="12"
                                            FontWeight="SemiBold"
-                                           Foreground="#FBBF24"
-                                           Margin="0,0,0,8" />
+                                           Foreground="{StaticResource VioletSoftTextBrush}"
+                                           Margin="4,0,0,8" />
                                 <ListBox x:Name="ProtectedServicesListBox"
                                          Grid.Row="1"
                                          Background="Transparent"
                                          BorderThickness="0"
-                                         Foreground="#CBD5E1"
+                                         ItemContainerStyle="{StaticResource ReadOnlyListBoxItemStyle}"
+                                         Foreground="#C4BED9"
                                          FontFamily="Cascadia Mono, Consolas, Courier New"
                                          FontSize="12" />
                             </Grid>
                         </Border>
 
                         <Border Grid.Column="4"
-                                Background="#0B1017"
-                                BorderBrush="#1E293B"
+                                Background="{StaticResource InputBgBrush}"
+                                BorderBrush="{StaticResource BorderBrushSubtle}"
                                 BorderThickness="1"
-                                CornerRadius="8"
+                                CornerRadius="9"
                                 Padding="12">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -1093,13 +1089,14 @@
                                            Text="Allowlist de servicios"
                                            FontSize="12"
                                            FontWeight="SemiBold"
-                                           Foreground="#34D399"
-                                           Margin="0,0,0,8" />
+                                           Foreground="{StaticResource StatusGreenBrush}"
+                                           Margin="4,0,0,8" />
                                 <ListBox x:Name="AllowedServicesListBox"
                                          Grid.Row="1"
                                          Background="Transparent"
                                          BorderThickness="0"
-                                         Foreground="#CBD5E1"
+                                         ItemContainerStyle="{StaticResource ReadOnlyListBoxItemStyle}"
+                                         Foreground="#C4BED9"
                                          FontFamily="Cascadia Mono, Consolas, Courier New"
                                          FontSize="12" />
                             </Grid>

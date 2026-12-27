@@ -71,11 +71,11 @@ public sealed class ServiceItemViewModel : ObservableObject
 
     public string StateColorHex => _currentState switch
     {
-        WindowsServiceState.Running => "#10B981",
-        WindowsServiceState.Stopped => "#6B7280",
-        WindowsServiceState.StartPending or WindowsServiceState.StopPending or WindowsServiceState.Paused => "#F59E0B",
-        WindowsServiceState.AccessDenied => "#EF4444",
-        _ => "#9CA3AF"
+        WindowsServiceState.Running => "#34D399",
+        WindowsServiceState.Stopped => "#5E5873",
+        WindowsServiceState.StartPending or WindowsServiceState.StopPending or WindowsServiceState.Paused => "#FBBF24",
+        WindowsServiceState.AccessDenied => "#F472B6",
+        _ => "#9B95B0"
     };
 
     public static IReadOnlyList<ServiceItemViewModel> CreateCatalog(

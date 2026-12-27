@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using GameModeTurbo.Core.Engine;
 using GameModeTurbo.Core.Models;
 using GameModeTurbo.Core.Persistence;
@@ -20,7 +21,9 @@ public partial class MainWindow : Window
 {
     private const int DwmwaUseImmersiveDarkModeBefore20H1 = 19;
     private const int DwmwaUseImmersiveDarkMode = 20;
+    private const int DwmwaBorderColor = 34;
     private const int DwmwaCaptionColor = 35;
+    private const int DwmwaTextColor = 36;
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
@@ -83,9 +86,13 @@ public partial class MainWindow : Window
                 _ = DwmSetWindowAttribute(hwnd, DwmwaUseImmersiveDarkModeBefore20H1, ref useDarkMode, sizeof(int));
             }
 
-            // BGR color corresponding to #0E131B (sidebar surface)
-            var captionColor = 0x001B130E;
+            // BGR colors for Noir Violet title bar
+            var captionColor = 0x000A0707; // #07070A
+            var borderColor = 0x00361F23;  // #231F36
+            var textColor = 0x00B0959B;    // #9B95B0
             _ = DwmSetWindowAttribute(hwnd, DwmwaCaptionColor, ref captionColor, sizeof(int));
+            _ = DwmSetWindowAttribute(hwnd, DwmwaBorderColor, ref borderColor, sizeof(int));
+            _ = DwmSetWindowAttribute(hwnd, DwmwaTextColor, ref textColor, sizeof(int));
         }
         catch
         {
@@ -116,14 +123,82 @@ public partial class MainWindow : Window
         LogsView.Visibility = viewKey == "Logs" ? Visibility.Visible : Visibility.Collapsed;
         SecurityView.Visibility = viewKey == "Security" ? Visibility.Visible : Visibility.Collapsed;
 
+        UIElement activeView = viewKey switch
+        {
+            "Processes" => ProcessesView,
+            "Services" => ServicesView,
+            "Logs" => LogsView,
+            "Security" => SecurityView,
+            _ => DashboardView
+        };
+
+        AnimateViewEnter(activeView);
+
         (PageTitleText.Text, PageSubtitleText.Text) = viewKey switch
         {
-            "Processes" => ("Procesos", "Configurá qué categorías y apps de usuario se cerrarán antes de jugar"),
-            "Services" => ("Servicios y Energía", "Pausa temporal reversible de servicios en allowlist y plan powercfg"),
-            "Logs" => ("Registro de Actividad", "Auditoría completa de simulaciones, activaciones y restauraciones"),
-            "Security" => ("Seguridad (Guardrails)", "Reglas inmutables Zero-Touch Anti-Cheat compiladas en el motor"),
-            _ => ("Panel Principal", "Prepará tu PC antes de jugar con optimización segura y reversible")
+            "Processes" => ("Procesos", "Apps de usuario que se cerrarán antes de jugar"),
+            "Services" => ("Servicios y Energía", "Pausa reversible de servicios y plan powercfg"),
+            "Logs" => ("Registro", "Historial de simulaciones, activaciones y restauraciones"),
+            "Security" => ("Seguridad", "Guardrails inmutables Zero-Touch Anti-Cheat"),
+            _ => ("Panel Principal", "Optimización minimalista, segura y reversible")
         };
+    }
+
+    private void AnimateViewEnter(UIElement view)
+    {
+        if (_isInitializing || !SystemParameters.ClientAreaAnimation)
+        {
+            view.Opacity = 1;
+            if (view.RenderTransform is TranslateTransform resetTransform)
+            {
+                resetTransform.Y = 0;
+            }
+            return;
+        }
+
+        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        var duration = TimeSpan.FromMilliseconds(220);
+
+        view.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease });
+
+        if (view.RenderTransform is TranslateTransform transform)
+        {
+            transform.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(6, 0, duration) { EasingFunction = ease });
+        }
+    }
+
+    private void AnimateRamProgressBar(double targetValue)
+    {
+        if (_isInitializing || !SystemParameters.ClientAreaAnimation)
+        {
+            RamUsageBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, null);
+            RamUsageBar.Value = targetValue;
+            return;
+        }
+
+        var animation = new DoubleAnimation(targetValue, TimeSpan.FromMilliseconds(250))
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+        };
+        RamUsageBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, animation);
+    }
+
+    private void PlayInputErrorShake()
+    {
+        if (!SystemParameters.ClientAreaAnimation)
+        {
+            return;
+        }
+
+        var animation = new DoubleAnimationUsingKeyFrames();
+        animation.KeyFrames.Add(new EasingDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.Zero)));
+        animation.KeyFrames.Add(new EasingDoubleKeyFrame(-5, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(40))));
+        animation.KeyFrames.Add(new EasingDoubleKeyFrame(5, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(85))));
+        animation.KeyFrames.Add(new EasingDoubleKeyFrame(-3, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(130))));
+        animation.KeyFrames.Add(new EasingDoubleKeyFrame(3, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(175))));
+        animation.KeyFrames.Add(new EasingDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(240))));
+
+        AddProcessShakeTransform.BeginAnimation(TranslateTransform.XProperty, animation);
     }
 
     private void GoToLogsButton_Click(object sender, RoutedEventArgs e)
@@ -200,9 +275,9 @@ public partial class MainWindow : Window
         var isAdmin = _engine.IsRunningAsAdministrator();
         if (isAdmin)
         {
-            PermissionBadgeText.Text = "Admin: Completo";
-            PermissionBadgeText.Foreground = new SolidColorBrush(Color.FromRgb(0x6E, 0xE7, 0xB7));
-            PermissionBadgeDot.Fill = new SolidColorBrush(Color.FromRgb(0x10, 0xB9, 0x81));
+            PermissionBadgeText.Text = "Administrador";
+            PermissionBadgeText.Foreground = new SolidColorBrush(Color.FromRgb(0xA7, 0xF3, 0xD0));
+            PermissionBadgeDot.Fill = new SolidColorBrush(Color.FromRgb(0x34, 0xD3, 0x99));
             ElevateAdminButton.Visibility = Visibility.Collapsed;
             AdminWarningBanner.Visibility = Visibility.Collapsed;
         }
@@ -210,7 +285,7 @@ public partial class MainWindow : Window
         {
             PermissionBadgeText.Text = "Modo limitado";
             PermissionBadgeText.Foreground = new SolidColorBrush(Color.FromRgb(0xFD, 0xE6, 0x8A));
-            PermissionBadgeDot.Fill = new SolidColorBrush(Color.FromRgb(0xF5, 0x9E, 0x0B));
+            PermissionBadgeDot.Fill = new SolidColorBrush(Color.FromRgb(0xFB, 0xBF, 0x24));
             ElevateAdminButton.Visibility = Visibility.Visible;
             AdminWarningBanner.Visibility = Visibility.Visible;
         }
@@ -222,20 +297,20 @@ public partial class MainWindow : Window
         if (state.IsTurboActive)
         {
             StatusBadgeText.Text = $"TURBO ACTIVO · {state.AppliedProfile.ToString().ToUpperInvariant()}";
-            StatusBadgeText.Foreground = new SolidColorBrush(Color.FromRgb(0xFE, 0xCD, 0xD3));
-            StatusBadgeBorder.Background = new SolidColorBrush(Color.FromRgb(0x4C, 0x05, 0x19));
-            StatusBadgeBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(0xE1, 0x1D, 0x48));
-            SidebarStatusText.Text = $"Turbo ({state.AppliedProfile})";
-            SidebarStatusDot.Fill = new SolidColorBrush(Color.FromRgb(0xE1, 0x1D, 0x48));
+            StatusBadgeText.Foreground = new SolidColorBrush(Color.FromRgb(0xC4, 0xB5, 0xFD));
+            StatusBadgeBorder.Background = new SolidColorBrush(Color.FromRgb(0x1B, 0x12, 0x33));
+            StatusBadgeBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(0x7C, 0x3A, 0xED));
+            SidebarStatusText.Text = $"Turbo · {state.AppliedProfile}";
+            SidebarStatusDot.Fill = new SolidColorBrush(Color.FromRgb(0xA7, 0x8B, 0xFA));
         }
         else
         {
             StatusBadgeText.Text = "NORMAL";
             StatusBadgeText.Foreground = new SolidColorBrush(Color.FromRgb(0x6E, 0xE7, 0xB7));
-            StatusBadgeBorder.Background = new SolidColorBrush(Color.FromRgb(0x06, 0x37, 0x29));
-            StatusBadgeBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(0x10, 0xB9, 0x81));
+            StatusBadgeBorder.Background = new SolidColorBrush(Color.FromRgb(0x0B, 0x1D, 0x17));
+            StatusBadgeBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(0x1E, 0x46, 0x39));
             SidebarStatusText.Text = "Normal — Listo";
-            SidebarStatusDot.Fill = new SolidColorBrush(Color.FromRgb(0x10, 0xB9, 0x81));
+            SidebarStatusDot.Fill = new SolidColorBrush(Color.FromRgb(0x34, 0xD3, 0x99));
         }
     }
 
@@ -248,7 +323,7 @@ public partial class MainWindow : Window
             var totalGb = ram.TotalMegabytes / 1024d;
             var usedPct = (ram.UsedPhysicalBytes / (double)ram.TotalPhysicalBytes) * 100d;
             RamMetricText.Text = $"{availGb:0.0} / {totalGb:0.0} GB";
-            RamUsageBar.Value = Math.Clamp(usedPct, 0, 100);
+            AnimateRamProgressBar(Math.Clamp(usedPct, 0, 100));
         }
 
         var activePlan = _engine.GetActivePowerPlan();
@@ -419,6 +494,7 @@ public partial class MainWindow : Window
         if (CategoriesListBox.SelectedItem is not CategoryItemViewModel category)
         {
             ProcessValidationText.Text = "Seleccioná primero una categoría.";
+            PlayInputErrorShake();
             return;
         }
 
@@ -426,6 +502,7 @@ public partial class MainWindow : Window
         if (string.IsNullOrEmpty(normalized))
         {
             ProcessValidationText.Text = "Ingresá un nombre de proceso válido.";
+            PlayInputErrorShake();
             return;
         }
 
@@ -434,6 +511,7 @@ public partial class MainWindow : Window
             var msg = $"Bloqueado: '{normalized}' pertenece a la denylist inmutable (Windows/Anti-Cheat/Juego/Driver).";
             ProcessValidationText.Text = msg;
             WriteLog("GUARDRAIL", msg);
+            PlayInputErrorShake();
             return;
         }
 
@@ -442,12 +520,14 @@ public partial class MainWindow : Window
             var msg = $"Bloqueado: '{normalized}' es el launcher requerido por el perfil activo '{_config.ActiveProfile}'.";
             ProcessValidationText.Text = msg;
             WriteLog("GUARDRAIL", msg);
+            PlayInputErrorShake();
             return;
         }
 
         if (category.Processes.Any(p => string.Equals(ProtectedGuardrails.NormalizeProcessName(p), normalized, StringComparison.OrdinalIgnoreCase)))
         {
             ProcessValidationText.Text = $"'{normalized}' ya está en la categoría '{category.Name}'.";
+            PlayInputErrorShake();
             return;
         }
 
@@ -626,7 +706,7 @@ public partial class MainWindow : Window
             var result = await _engine.SimulateAsync(_config);
             AppendEngineLogs(result.Logs);
             RamDeltaText.Text = "Simulación";
-            RamDeltaText.Foreground = new SolidColorBrush(Color.FromRgb(0x22, 0xD3, 0xEE));
+            RamDeltaText.Foreground = new SolidColorBrush(Color.FromRgb(0xA7, 0x8B, 0xFA));
         }
         catch (Exception ex)
         {
@@ -654,8 +734,8 @@ public partial class MainWindow : Window
                 var deltaMb = result.MemoryAfter.AvailableMegabytes - result.MemoryBefore.AvailableMegabytes;
                 RamDeltaText.Text = $"{deltaMb:+0;-0;0} MB";
                 RamDeltaText.Foreground = deltaMb >= 0
-                    ? new SolidColorBrush(Color.FromRgb(0x10, 0xB9, 0x81))
-                    : new SolidColorBrush(Color.FromRgb(0xF5, 0x9E, 0x0B));
+                    ? new SolidColorBrush(Color.FromRgb(0x34, 0xD3, 0x99))
+                    : new SolidColorBrush(Color.FromRgb(0xFB, 0xBF, 0x24));
             }
         }
         catch (Exception ex)
